@@ -16,7 +16,7 @@ How to record each shot from PLAN.md section 8 with this build. Everything below
 
 | Time | Shot | What to do | What the viewer sees |
 |---|---|---|---|
-| 0:00–0:20 | The problem | Title card: ₹4,057 crore lost to "digital arrest" scams (2022–May 2026). Show the CBI message in WhatsApp Web. | |
+| 0:00–0:20 | The problem | Title card: ₹1,935 crore lost to "digital arrest" scams in 2024. Show the CBI message in WhatsApp Web. | |
 | 0:20–0:50 | On-device check | In WhatsApp Web, select the CBI message → right-click → **Check with SecondLook**. Then turn Wi-Fi off and do it again. | Side panel: ⛔ *This looks like a scam*, risk bar, highlighted warning signs (digital arrest, secrecy, authority), advice to hang up and call 1930, **🟢 Checked on this device. Nothing was sent anywhere.** Same result offline. |
 | 0:50–1:20 | Fake bank page | Open the demo login page at `secure-kyc-update.top`. | The red banner: *Careful: don't type passwords or card numbers here*, with reasons (risky `.top` ending, "kyc" in the address, no secure connection). *Leave this page* / *Check with SecondLook*. (On a real look-alike such as `sbi-kyc-verify.top` it also says *mentions SBI but isn't its real website*.) |
 | 1:20–1:50 | Hindi → cloud | Web app: paste the Hindi message. Pause on the line under the box before pressing *Check*. Then check, and open **See exactly what was sent**. | Preview: *🔵 Will remove personal details, then check in the cloud. The private model isn't tested for Hindi yet.* Result: **🔵 Checked in the cloud, with personal details removed: 1 phone number.** The drawer shows `[PHONE_1]` in place of the number. (On Android the same route is forced by Android's language limits; on this S23 there's no on-device model at all, which is the honest fallback.) |

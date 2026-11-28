@@ -8,7 +8,7 @@ Built for the Firebase **#BuildHybridAI** hackathon. Platforms: **Web (Chrome)**
 
 ## The problem
 
-- India lost about **₹4,057 crore to "digital arrest" scams** between 2022 and May 2026, across roughly 297k complaints. Older people are hit hardest.
+- Indians lost **₹1,935 crore to "digital arrest" scams in 2024 alone**, according to figures the government gave Parliament ([Inc42](https://inc42.com/buzz/indians-lost-inr-1935-cr-to-digital-arrest-scams-in-2024-govt)). Older people are hit hardest.
 - Families keep asking the same question: *how do we protect Mom without reading her messages?*
 - Blocklists and known-scam databases miss the **pattern**: fake authority, urgency, isolation ("don't tell your family", "stay on the call"), then a money request.
 - Nobody should have to upload their private chats to a cloud AI to find out whether they're being scammed. **That is the honest reason to run on-device.**
