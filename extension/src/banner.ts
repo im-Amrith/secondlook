@@ -8,7 +8,7 @@ const STOP = svg('<path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586
 
 /** Shared look: black glass card, orange accents (matches the app). */
 const BASE = `
-  .card{font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#f5f5f7;background:rgba(18,18,20,.94);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,138,0,.25);padding:16px 18px;-webkit-font-smoothing:antialiased}
+  .card{font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#f5f5f7;background:rgba(18,18,20,.985);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,138,0,.25);padding:16px 18px;-webkit-font-smoothing:antialiased}
   h2{display:flex;gap:10px;align-items:center;margin:0 0 6px;font-size:19px;font-weight:700;letter-spacing:-.01em}
   p{margin:6px 0}
   .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
