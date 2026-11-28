@@ -22,6 +22,11 @@ export interface CombineOptions {
   source: VerdictSource;
   redactions?: Redaction[];
   thresholds?: { medium: number; high: number };
+  /**
+   * The rules had no text to read (a screenshot with nothing typed). Their score of 0 then means
+   * "saw nothing", not "looks safe", so it must not pull the AI's score down.
+   */
+  rulesBlind?: boolean;
 }
 
 /**
@@ -49,7 +54,7 @@ export function combine(rules: RulesResult, ai: AiVerdict | null, opts: CombineO
     };
   }
 
-  const score = combineScores(rules.score, ai.score);
+  const score = opts.rulesBlind ? Math.round(Math.min(100, Math.max(0, ai.score))) : combineScores(rules.score, ai.score);
   const level = levelFor(score, thresholds);
   const have = new Set(ruleSignals.map((s) => s.id));
   const aiSignals: VerdictSignal[] = [];

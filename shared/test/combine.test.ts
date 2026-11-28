@@ -36,6 +36,14 @@ describe("combine", () => {
     expect(v.advice).not.toBe("Seems fine.");
     expect(v.explanation.length).toBeGreaterThan(0);
   });
+  it("uses the model's score for a screenshot with no typed text", () => {
+    const r = scoreRules("");
+    const ai = { score: 92, level: "high" as const, signals: [], explanation: "Fake KYC link.", advice: "Don't click." };
+    expect(combine(r, ai, { source: "IN_CLOUD" }).score).toBe(55);
+    const v = combine(r, ai, { source: "IN_CLOUD", rulesBlind: true });
+    expect(v.score).toBe(92);
+    expect(v.level).toBe("high");
+  });
   it("merges chunk verdicts by max score", () => {
     const m = mergeChunkVerdicts([
       { score: 20, level: "low", signals: [{ id: "link", excerpt: "a" }], explanation: "a", advice: "a" },

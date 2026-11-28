@@ -106,6 +106,7 @@ export async function checkMessage(input: CheckInput, deps: PipelineDeps): Promi
   const rulesOpts = deps.config?.rules;
   const rules = scoreRules(text, rulesOpts);
   const thresholds = rulesOpts?.thresholds;
+  const rulesBlind = !text && !!input.image;
   // Text and screenshots are checked separately: a Chrome may run text on device but not images.
   const nanoText = !!deps.device && (await deps.nanoAvailable());
   const nano = input.image && deps.nanoImageAvailable ? !!deps.device && (await deps.nanoImageAvailable()) : nanoText;
@@ -148,7 +149,7 @@ export async function checkMessage(input: CheckInput, deps: PipelineDeps): Promi
     const prompt = image ? `${IMAGE_PROMPT}\n${buildUserPrompt(red.text, rules, { replyIn })}` : buildUserPrompt(red.text, rules, { replyIn });
     const reply = await deps.cloud.run(prompt, image);
     const ai = parseAiVerdict(reply.text);
-    const verdict = combine(rules, ai, { source: ai ? reply.source : "RULES", redactions: red.redactions, thresholds });
+    const verdict = combine(rules, ai, { source: ai ? reply.source : "RULES", redactions: red.redactions, thresholds, rulesBlind });
     // Text DID leave the device even if the answer was unusable: keep the redaction list so the
     // badge and drawer stay truthful about what was sent.
     if (!ai) verdict.redactions = red.redactions;
@@ -194,10 +195,10 @@ export async function checkMessage(input: CheckInput, deps: PipelineDeps): Promi
     }
     if (source === "IN_CLOUD") {
       // Should never happen with ONLY_ON_DEVICE; if it does, be honest about it.
-      return done({ verdict: combine(rules, ai, { source: "IN_CLOUD", thresholds }), sentText: buildUserPrompt(text, rules), sentImage: !!input.image, redactionItems: [] });
+      return done({ verdict: combine(rules, ai, { source: "IN_CLOUD", thresholds, rulesBlind }), sentText: buildUserPrompt(text, rules), sentImage: !!input.image, redactionItems: [] });
     }
     if (!ai) throw new Error("unparseable on-device reply");
-    return done({ verdict: combine(rules, ai, { source: "ON_DEVICE", thresholds }), sentText: null, sentImage: false, redactionItems: [] });
+    return done({ verdict: combine(rules, ai, { source: "ON_DEVICE", thresholds, rulesBlind }), sentText: null, sentImage: false, redactionItems: [] });
   } catch {
     const canCloud = deps.config?.cloudEnabled !== false && !deps.settings.neverCloud && deps.online() && !!deps.cloud;
     if (canCloud) {
